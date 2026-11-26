@@ -54,7 +54,7 @@ is calibrated for, and how to read the numbers, see the [user guide](03-user-gui
 **How to cite**
 
 > Irazuzta, J. (2026). *Estimating carbohydrate and fat oxidation from heart rate and
-> Garmin's energy estimate* (Version 1.0) [Preprint]. Zenodo.
+> Garmin's energy estimate* (Version 1.1) [Preprint]. Zenodo.
 > <https://doi.org/10.5281/zenodo.24424749>
 
 © 2026 Jordi Irazuzta. The papers and this documentation are licensed under

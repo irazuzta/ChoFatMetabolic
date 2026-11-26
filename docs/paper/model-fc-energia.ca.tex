@@ -1,7 +1,7 @@
 % =====================================================================
 %  Estimació de l'oxidació de carbohidrats i greixos a partir de la
 %  freqüència cardíaca i de l'energia estimada per Garmin (article, en català)
-%  Versió estable del 21/11/2026 (revisió: punts 1-77).
+%  Versió 1.1 del 26/11/2026 (revisió: punts 1-78; el 78 afegeix l'annex A).
 %  Compilar: pdflatex model-fc-energia.ca.tex (dues passades)
 % =====================================================================
 \documentclass[10pt,a4paper]{article}
@@ -70,8 +70,8 @@ a partir de la freqüència cardíaca\\ i de l'energia estimada per Garmin}}
 \author{Jordi Irazuzta\\
 \small\href{mailto:irazuzta@gmail.com}{\texttt{irazuzta@gmail.com}}\\[4pt]
 \small Projecte CHO/FAT Metabolic Pro --- \webprojecte\\[2pt]
-\small DOI: \href{https://doi.org/10.5281/zenodo.24424750}{10.5281/zenodo.24424750}}
-\date{Versió 1.0 --- novembre de 2026}
+\small DOI: \href{https://doi.org/10.5281/zenodo.24568856}{10.5281/zenodo.24568856}}
+\date{Versió 1.1 --- novembre de 2026}
 
 \begin{document}
 \maketitle
@@ -435,7 +435,8 @@ Els factors d'Atwater (4 i 9~kcal/g) són els que s'usen en nutrició per als al
 s'oxida \citep{livesey1988}: durant l'exercici, el carbohidrat oxidat és sobretot
 glicogen i el greix, triacilglicerols. Els valors triats es troben en aquest rang, prop
 del glicogen i dels triacilglicerols, que són precisament els substrats per als quals
-estan pensades les equacions de Jeukendrup i Wallis.
+estan pensades les equacions de Jeukendrup i Wallis. Coincideixen amb els factors
+clàssics de Rubner, anteriors als d'Atwater \citep{widdowson1955}.
 
 \begin{table}[H]
 \centering
@@ -447,12 +448,26 @@ estan pensades les equacions de Jeukendrup i Wallis.
 Font & Carbohidrats (kcal/g) & Greixos (kcal/g) \\
 \midrule
 Factors d'Atwater (aliments) \citep{atwater1900} & 4 & 9 \\
+Factors de Rubner \citep{widdowson1955} & 4,1 & 9,3 \\
 Glucosa / glicogen oxidats \citep{livesey1988} & $\approx3{,}7$ / $\approx4{,}2$ & --- \\
 Triacilglicerols oxidats \citep{livesey1988} & --- & $\approx9{,}4$ \\
 \textbf{Aquest treball} ($e_{\CHO}$, $e_{\FAT}$) & \textbf{4,1} & \textbf{9,3} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Per què han de ser aquests.} Per a cada substrat hi ha tres nombres lligats:
+els grams que crema cada litre d'oxigen, $g$; l'energia de cada gram, $e$; i l'energia que
+allibera cada litre d'oxigen, que és el seu producte:
+\[
+  \text{energia per litre d'oxigen}=e\cdot g .
+\]
+Els grams per litre els donen les equacions de Jeukendrup i Wallis
+(secció~\ref{sec:g}), i l'energia per litre, les taules de calorimetria clàssica. Totes
+dues fonts surten de la mateixa química: l'oxigen que gasta i el CO$_2$ que produeix cada
+gram en cremar-se. Per tant, l'energia per gram no es pot triar lliurement: és la que fa
+quadrar les dues fonts. El requadre~(a) de la secció~\ref{sec:k} en fa el càlcul, i
+l'annex~\ref{annex:quimica} explica d'on surten tots aquests nombres.
 
 \paragraph{Per què són vàlids.} A més d'encaixar amb la literatura, els dos valors es
 justifiquen amb dues comprovacions, que es fan a la secció~\ref{sec:k} i es marquen amb un
@@ -958,7 +973,7 @@ estimar amb la \FC, i el consum d'oxigen amb l'energia que dona Garmin: n'hi ha 
 dividir-la per l'energia que dona cada litre d'oxigen, $k(\RER)$. Aquesta peça clau es
 calcula amb les mateixes equacions i amb l'energia de cada gram de carbohidrat (4,1~kcal)
 i de greix (9,3~kcal), uns valors que encaixen amb la literatura i amb la calorimetria
-clàssica. Com que $k$ varia poc, el consum d'oxigen surt gairebé només de l'energia. I com
+clàssica (annex~\ref{annex:quimica}). Com que $k$ varia poc, el consum d'oxigen surt gairebé només de l'energia. I com
 que es calcula amb els mateixos nombres, l'energia dels grams obtinguts és exactament la de
 Garmin, tant en cada instant com en el total. Al final hi ha dues fonts d'error ben
 separades: la quantitat d'energia, que ve de Garmin, i el repartiment entre carbohidrats i
@@ -966,6 +981,107 @@ greix, que depèn del \RER\ estimat i, sobretot, de si els llindars estan ben po
 
 El mètode serviria amb qualsevol dispositiu que doni l'energia total de l'activitat, però
 les comprovacions sobre com es comporta el comptador d'energia s'han fet amb Garmin.
+
+% =====================================================================
+\appendix
+\section{D'on surten les equacions de Jeukendrup i Wallis i les constants 4,1 i 9,3}
+\label{annex:quimica}
+% =====================================================================
+
+Aquest annex explica, pas a pas, per què les equacions de la secció~\ref{sec:jw} tenen els
+coeficients que tenen i per què l'energia per gram ha de ser 4,1 i 9,3~kcal/g. Tot surt de
+la química de cada substrat \citep{frayn1983,jeukendrup2005}.
+
+\paragraph{1. La química.} Quan un gram de substrat es crema del tot, gasta una quantitat
+fixa d'oxigen i produeix una quantitat fixa de CO$_2$, que només depenen de la seva fórmula.
+Per exemple, per a la unitat de glicogen:
+\[
+  \mathrm{C_6H_{10}O_5}+6\,\mathrm{O_2}\;\longrightarrow\;6\,\mathrm{CO_2}+5\,\mathrm{H_2O}.
+\]
+Un mol (162~g) gasta 6 mols d'oxigen i en produeix 6 de CO$_2$. Com que un mol de gas ocupa
+uns 22,4~L, cada gram gasta $6\cdot22{,}4/162\approx0{,}83$~L d'oxigen i produeix el mateix
+volum de CO$_2$: per això el \RER\ del carbohidrat és 1. La taula~\ref{tab:quimica} recull
+els valors dels tres substrats.
+
+\begin{table}[H]
+\centering
+\caption{Oxigen gastat i CO$_2$ produït per cada gram de substrat oxidat.}
+\label{tab:quimica}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Substrat & O$_2$ (L/g) & CO$_2$ (L/g) & \RER \\
+\midrule
+Glucosa, $\mathrm{C_6H_{12}O_6}$ & 0,75 & 0,75 & 1,00 \\
+Glicogen, $(\mathrm{C_6H_{10}O_5})_n$ & 0,83 & 0,83 & 1,00 \\
+Triacilglicerol (tripalmitina, $\mathrm{C_{51}H_{98}O_6}$) & 2,01 & 1,42 & 0,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. El sistema d'equacions.} Siguin $\cho$ i $\fat$ els grams per minut que es
+cremen de cada substrat. Anomenem $a$ els litres d'oxigen que gasta cada gram de
+carbohidrat (que són també els litres de CO$_2$ que produeix), i $b$ i $b'$ els litres
+d'oxigen i de CO$_2$ de cada gram de greix. L'oxigen i el CO$_2$ totals són la suma del que
+aporta cada substrat:
+\begin{align*}
+  \VO  &= a\cdot\cho+b\cdot\fat,\\
+  \VCO &= a\cdot\cho+b'\cdot\fat.
+\end{align*}
+Són dues equacions amb dues incògnites. Si es resta la segona de la primera, el
+carbohidrat desapareix, i substituint el resultat a la primera s'obté el carbohidrat:
+\[
+  \fat=\frac{1}{b-b'}\cdot\VO-\frac{1}{b-b'}\cdot\VCO,\qquad
+  \cho=\frac{b}{a\,(b-b')}\cdot\VCO-\frac{b'}{a\,(b-b')}\cdot\VO .
+\]
+És exactament la forma de les equacions de Jeukendrup i Wallis \eqref{eq:jw-cho}
+i~\eqref{eq:jw-fat}. Els coeficients concrets depenen dels valors de $a$, $b$ i $b'$ que es
+facin servir.
+
+\paragraph{3. Els extrems: 1,248 i 0,504~g/L.} Les equacions per litre d'oxigen,
+\eqref{eq:gc} i~\eqref{eq:gf}, donen els grams que crema cada litre. Als extrems només es
+crema un substrat, i aleshores els grams per litre són l'invers dels litres per gram:
+\begin{itemize}
+  \item amb $\RER=1{,}00$, només carbohidrat: $g_{\CHO}=4{,}210-2{,}962=1{,}248$~g/L, és a
+        dir, $a=1/1{,}248\approx0{,}80$~L/g. Queda entre la glucosa (0,75) i el glicogen
+        (0,83), més a prop del glicogen, que és el carbohidrat principal durant l'exercici
+        \citep{jeukendrup2005};
+  \item amb $\RER=0{,}70$, només greix: $g_{\FAT}=1{,}695-1{,}701\cdot0{,}70=0{,}504$~g/L,
+        és a dir, $b=1/0{,}504\approx1{,}98$~L/g, molt a prop del triacilglicerol (2,01).
+\end{itemize}
+Amb aquests valors ($a\approx0{,}80$, $b\approx2{,}0$ i $b'\approx0{,}70\cdot b\approx1{,}4$),
+el sistema del punt~2 dona coeficients d'uns 4,2 i 2,9 per al carbohidrat i d'1,7 per al
+greix, com els de Jeukendrup i Wallis. Les petites diferències vénen dels valors exactes
+que fan servir les fonts originals \citep{frayn1983,jeukendrup2005}.
+
+\paragraph{4. L'energia: 4,1 i 9,3~kcal/g.} La calorimetria clàssica dona l'energia que
+allibera cada litre d'oxigen \citep{peronnet1991}: 5,047~kcal/L quan només es crema
+carbohidrat i 4,686~kcal/L quan només es crema greix. Com que l'energia per litre és
+l'energia per gram multiplicada pels grams per litre (secció~\ref{sec:e}):
+\[
+  e_{\CHO}=\frac{5{,}047}{1{,}248}\approx4{,}05~\kcal/\mathrm{g},\qquad
+  e_{\FAT}=\frac{4{,}686}{0{,}504}\approx9{,}30~\kcal/\mathrm{g}.
+\]
+L'energia per litre gairebé no depèn del tipus de carbohidrat: la glucosa dona
+$3{,}74/0{,}75\approx5{,}0$~kcal/L i el glicogen $4{,}18/0{,}83\approx5{,}0$~kcal/L
+\citep{livesey1988}. Per això el que realment fixa $e_{\CHO}$ són els litres d'oxigen per
+gram que suposen les equacions de Jeukendrup i Wallis.
+
+\paragraph{5. Què passaria amb un altre valor.} Suposem $\RER=1$ (només carbohidrat) i
+$E=10$~kcal/min.
+\begin{itemize}
+  \item Amb $e_{\CHO}=4{,}05$: $k=4{,}05\cdot1{,}248=5{,}05$~kcal/L, $\VO=10/5{,}05=1{,}98$~L/min
+        i $\cho=1{,}98\cdot1{,}248=2{,}47$~g/min. Aquests grams alliberen
+        $2{,}47\cdot4{,}05=10$~kcal/min, l'energia de Garmin.
+  \item Amb $e_{\CHO}=3{,}7$ (el valor de la glucosa): $k=4{,}62$~kcal/L, $\VO=2{,}17$~L/min
+        i $\cho=2{,}70$~g/min, un 9\,\% més. Els comptes interns també quadren
+        ($2{,}70\cdot3{,}7=10$), però 2,70~g d'un carbohidrat que gasta 0,80~L d'oxigen per
+        gram alliberen de debò $2{,}70\cdot4{,}05\approx10{,}9$~kcal, no 10.
+\end{itemize}
+Per tant, la conservació de l'energia de Garmin es compleix amb qualsevol valor, però
+només amb 4,1 i 9,3 (arrodonint 4,05 i 9,30) els grams calculats corresponen a l'energia
+real: són els valors que fan que les equacions de Jeukendrup i Wallis i la calorimetria
+clàssica descriguin la mateixa química.
 
 % =====================================================================
 \begin{thebibliography}{99}
@@ -1036,8 +1152,8 @@ Péronnet F, Massicotte D.
 \bibitem[Projecte CHO/FAT Metabolic Pro(2026)]{chofatfc2026}
 Projecte CHO/FAT Metabolic Pro.
 \newblock Estimació de l'oxidació de carbohidrats i greixos a partir de la freqüència
-  cardíaca. 2026.
-\newblock \webprojecte
+  cardíaca. Zenodo; 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.24425095}{doi:10.5281/zenodo.24425095}
 
 \bibitem[Rothschild et~al.(2022)]{rothschild2022}
 Rothschild JA, Kilding AE, Stewart T, Plews DJ.
@@ -1062,6 +1178,11 @@ Weir JB de V.
 \newblock New methods for calculating metabolic rate with special reference to
   protein metabolism.
 \newblock \emph{J Physiol}. 1949;109(1--2):1--9.
+
+\bibitem[Widdowson(1955)]{widdowson1955}
+Widdowson EM.
+\newblock Assessment of the energy value of human foods.
+\newblock \emph{Proc Nutr Soc}. 1955;14(2):142--154.
 
 \end{thebibliography}
 

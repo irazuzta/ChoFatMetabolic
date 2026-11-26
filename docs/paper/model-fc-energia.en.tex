@@ -2,6 +2,7 @@
 %  Estimating carbohydrate and fat oxidation from heart rate and
 %  Garmin's energy estimate (paper, English version)
 %  Translated on 21/11/2026 from oxidacio-energia-dispositiu.tex (points 1-77).
+%  Version 1.1 of 26/11/2026: point 78 adds appendix A.
 %  Compile: pdflatex model-fc-energia.en.tex (two passes)
 % =====================================================================
 \documentclass[10pt,a4paper]{article}
@@ -69,8 +70,8 @@ from heart rate and Garmin's energy estimate}}
 \author{Jordi Irazuzta\\
 \small\href{mailto:irazuzta@gmail.com}{\texttt{irazuzta@gmail.com}}\\[4pt]
 \small CHO/FAT Metabolic Pro project --- \webprojecte\\[2pt]
-\small DOI: \href{https://doi.org/10.5281/zenodo.24424750}{10.5281/zenodo.24424750}}
-\date{Version 1.0 --- November 2026}
+\small DOI: \href{https://doi.org/10.5281/zenodo.24568856}{10.5281/zenodo.24568856}}
+\date{Version 1.1 --- November 2026}
 
 \begin{document}
 \maketitle
@@ -433,7 +434,8 @@ The Atwater factors (4 and 9~kcal/g) are the ones used in nutrition for foods
 are used \citep{livesey1988}: during exercise, the carbohydrate oxidised is mainly glycogen
 and the fat, triacylglycerols. The chosen values lie in this range, close to glycogen and
 triacylglycerols, which are precisely the substrates the equations of Jeukendrup and Wallis
-are designed for.
+are designed for. They coincide with the classical Rubner factors, which predate Atwater's
+\citep{widdowson1955}.
 
 \begin{table}[H]
 \centering
@@ -445,12 +447,26 @@ are designed for.
 Source & Carbohydrate (kcal/g) & Fat (kcal/g) \\
 \midrule
 Atwater factors (foods) \citep{atwater1900} & 4 & 9 \\
+Rubner factors \citep{widdowson1955} & 4.1 & 9.3 \\
 Oxidised glucose / glycogen \citep{livesey1988} & $\approx3.7$ / $\approx4.2$ & --- \\
 Oxidised triacylglycerols \citep{livesey1988} & --- & $\approx9.4$ \\
 \textbf{This work} ($e_{\CHO}$, $e_{\FAT}$) & \textbf{4.1} & \textbf{9.3} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Why they must be these.} For each substrate there are three linked numbers:
+the grams burned per litre of oxygen, $g$; the energy per gram, $e$; and the energy
+released per litre of oxygen, which is their product:
+\[
+  \text{energy per litre of oxygen}=e\cdot g .
+\]
+The grams per litre are given by the equations of Jeukendrup and Wallis
+(section~\ref{sec:g}), and the energy per litre by the classical calorimetry tables. Both
+sources come from the same chemistry: the oxygen used and the CO$_2$ produced by each gram
+when it is burned. So the energy per gram cannot be chosen freely: it is the value that
+makes the two sources agree. Box~(a) in section~\ref{sec:k} does the calculation, and
+appendix~\ref{annex:quimica} explains where all these numbers come from.
 
 \paragraph{Why they are valid.} Besides agreeing with the literature, the two values are
 supported by two checks, made in section~\ref{sec:k} and marked with a green box:
@@ -952,7 +968,8 @@ from oxygen uptake and the \RER. Without a gas analyser, the \RER\ can be estima
 \FC, and oxygen uptake from the energy given by Garmin: it is enough to divide it by the
 energy released per litre of oxygen, $k(\RER)$. This key piece is computed with the same
 equations and with the energy per gram of carbohydrate (4.1~kcal) and fat (9.3~kcal),
-values that agree with the literature and with classical calorimetry. Since $k$ varies
+values that agree with the literature and with classical calorimetry
+(appendix~\ref{annex:quimica}). Since $k$ varies
 little, oxygen uptake comes almost only from the energy. And since it is computed with the
 same numbers, the energy of the resulting grams is exactly Garmin's, both at each instant
 and in the total. In the end there are two well-separated sources of error: the amount of
@@ -961,6 +978,105 @@ on the estimated \RER\ and, above all, on whether the thresholds are set correct
 
 The method would work with any device that gives the total energy of the activity, but the
 checks on how the energy counter behaves have been made with Garmin.
+
+% =====================================================================
+\appendix
+\section{Where the Jeukendrup and Wallis equations and the constants 4.1 and 9.3 come from}
+\label{annex:quimica}
+% =====================================================================
+
+This appendix explains, step by step, why the equations of section~\ref{sec:jw} have the
+coefficients they have, and why the energy per gram must be 4.1 and 9.3~kcal/g. It all
+comes from the chemistry of each substrate \citep{frayn1983,jeukendrup2005}.
+
+\paragraph{1. The chemistry.} When one gram of substrate is fully burned, it uses a fixed
+amount of oxygen and produces a fixed amount of CO$_2$, which depend only on its formula.
+For example, for the glycogen unit:
+\[
+  \mathrm{C_6H_{10}O_5}+6\,\mathrm{O_2}\;\longrightarrow\;6\,\mathrm{CO_2}+5\,\mathrm{H_2O}.
+\]
+One mole (162~g) uses 6 moles of oxygen and produces 6 of CO$_2$. Since one mole of gas
+takes up about 22.4~L, each gram uses $6\cdot22.4/162\approx0.83$~L of oxygen and produces
+the same volume of CO$_2$: this is why the \RER\ of carbohydrate is 1.
+Table~\ref{tab:quimica} lists the values for the three substrates.
+
+\begin{table}[H]
+\centering
+\caption{Oxygen used and CO$_2$ produced per gram of oxidised substrate.}
+\label{tab:quimica}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Substrate & O$_2$ (L/g) & CO$_2$ (L/g) & \RER \\
+\midrule
+Glucose, $\mathrm{C_6H_{12}O_6}$ & 0.75 & 0.75 & 1.00 \\
+Glycogen, $(\mathrm{C_6H_{10}O_5})_n$ & 0.83 & 0.83 & 1.00 \\
+Triacylglycerol (tripalmitin, $\mathrm{C_{51}H_{98}O_6}$) & 2.01 & 1.42 & 0.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. The system of equations.} Let $\cho$ and $\fat$ be the grams per minute burned
+of each substrate. Let $a$ be the litres of oxygen used per gram of carbohydrate (which are
+also the litres of CO$_2$ it produces), and $b$ and $b'$ the litres of oxygen and CO$_2$
+per gram of fat. Total oxygen and CO$_2$ are the sum of what each substrate contributes:
+\begin{align*}
+  \VO  &= a\cdot\cho+b\cdot\fat,\\
+  \VCO &= a\cdot\cho+b'\cdot\fat.
+\end{align*}
+These are two equations with two unknowns. Subtracting the second from the first removes
+the carbohydrate, and substituting the result into the first gives the carbohydrate:
+\[
+  \fat=\frac{1}{b-b'}\cdot\VO-\frac{1}{b-b'}\cdot\VCO,\qquad
+  \cho=\frac{b}{a\,(b-b')}\cdot\VCO-\frac{b'}{a\,(b-b')}\cdot\VO .
+\]
+This is exactly the form of the Jeukendrup and Wallis equations \eqref{eq:jw-cho}
+and~\eqref{eq:jw-fat}. The actual coefficients depend on the values of $a$, $b$ and $b'$
+that are used.
+
+\paragraph{3. The extremes: 1.248 and 0.504~g/L.} The equations per litre of oxygen,
+\eqref{eq:gc} and~\eqref{eq:gf}, give the grams burned per litre. At the extremes only one
+substrate is burned, and then the grams per litre are the inverse of the litres per gram:
+\begin{itemize}
+  \item with $\RER=1.00$, carbohydrate only: $g_{\CHO}=4.210-2.962=1.248$~g/L, that is,
+        $a=1/1.248\approx0.80$~L/g. It lies between glucose (0.75) and glycogen (0.83),
+        closer to glycogen, which is the main carbohydrate during exercise
+        \citep{jeukendrup2005};
+  \item with $\RER=0.70$, fat only: $g_{\FAT}=1.695-1.701\cdot0.70=0.504$~g/L, that is,
+        $b=1/0.504\approx1.98$~L/g, very close to triacylglycerol (2.01).
+\end{itemize}
+With these values ($a\approx0.80$, $b\approx2.0$ and $b'\approx0.70\cdot b\approx1.4$), the
+system in point~2 gives coefficients of about 4.2 and 2.9 for carbohydrate and 1.7 for fat,
+like those of Jeukendrup and Wallis. The small differences come from the exact values used
+by the original sources \citep{frayn1983,jeukendrup2005}.
+
+\paragraph{4. The energy: 4.1 and 9.3~kcal/g.} Classical calorimetry gives the energy
+released per litre of oxygen \citep{peronnet1991}: 5.047~kcal/L when only carbohydrate is
+burned and 4.686~kcal/L when only fat is burned. Since the energy per litre is the energy
+per gram times the grams per litre (section~\ref{sec:e}):
+\[
+  e_{\CHO}=\frac{5.047}{1.248}\approx4.05~\kcal/\mathrm{g},\qquad
+  e_{\FAT}=\frac{4.686}{0.504}\approx9.30~\kcal/\mathrm{g}.
+\]
+The energy per litre hardly depends on the type of carbohydrate: glucose gives
+$3.74/0.75\approx5.0$~kcal/L and glycogen $4.18/0.83\approx5.0$~kcal/L
+\citep{livesey1988}. So what really sets $e_{\CHO}$ is the litres of oxygen per gram
+assumed by the Jeukendrup and Wallis equations.
+
+\paragraph{5. What would happen with another value.} Take $\RER=1$ (carbohydrate only) and
+$E=10$~kcal/min.
+\begin{itemize}
+  \item With $e_{\CHO}=4.05$: $k=4.05\cdot1.248=5.05$~kcal/L, $\VO=10/5.05=1.98$~L/min
+        and $\cho=1.98\cdot1.248=2.47$~g/min. These grams release
+        $2.47\cdot4.05=10$~kcal/min, Garmin's energy.
+  \item With $e_{\CHO}=3.7$ (the value for glucose): $k=4.62$~kcal/L, $\VO=2.17$~L/min
+        and $\cho=2.70$~g/min, 9\,\% more. The internal accounts also add up
+        ($2.70\cdot3.7=10$), but 2.70~g of a carbohydrate that uses 0.80~L of oxygen per
+        gram actually release $2.70\cdot4.05\approx10.9$~kcal, not 10.
+\end{itemize}
+So the Garmin energy conservation holds with any value, but only with 4.1 and 9.3 (rounding
+4.05 and 9.30) do the computed grams match the real energy: these are the values that make
+the Jeukendrup and Wallis equations and classical calorimetry describe the same chemistry.
 
 % =====================================================================
 \begin{thebibliography}{99}
@@ -973,8 +1089,8 @@ Atwater WO, Bryant AP.
 
 \bibitem[CHO/FAT Metabolic Pro project(2026)]{chofatfc2026}
 CHO/FAT Metabolic Pro project.
-\newblock Estimating carbohydrate and fat oxidation from heart rate. 2026.
-\newblock \webprojecte
+\newblock Estimating carbohydrate and fat oxidation from heart rate. Zenodo; 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.24425095}{doi:10.5281/zenodo.24425095}
 
 \bibitem[Firstbeat Technologies(2007)]{firstbeat2007}
 Firstbeat Technologies Ltd.
@@ -1055,6 +1171,11 @@ Weir JB de V.
 \newblock New methods for calculating metabolic rate with special reference to
   protein metabolism.
 \newblock \emph{J Physiol}. 1949;109(1--2):1--9.
+
+\bibitem[Widdowson(1955)]{widdowson1955}
+Widdowson EM.
+\newblock Assessment of the energy value of human foods.
+\newblock \emph{Proc Nutr Soc}. 1955;14(2):142--154.
 
 \end{thebibliography}
 
