@@ -1,7 +1,7 @@
 % =====================================================================
 %  Estimació de l'oxidació de carbohidrats i greixos a partir de la
 %  freqüència cardíaca i de l'energia estimada per Garmin (article, en català)
-%  Versió 1.1 del 26/11/2026 (revisió: punts 1-78; el 78 afegeix l'annex A).
+%  Versió 1.2 del 27/11/2026 (revisió: punts 1-80; el 80 és de llenguatge i del §4).
 %  Compilar: pdflatex model-fc-energia.ca.tex (dues passades)
 % =====================================================================
 \documentclass[10pt,a4paper]{article}
@@ -53,9 +53,9 @@
 \newcommand{\FAT}{\sub{FAT}}
 \newcommand{\tot}{\sub{total}}
 \newcommand{\smax}{{\scriptscriptstyle\text{màx}}}
-\newcommand{\cho}{\ensuremath{\mathit{CHO}}}               % ritme d'oxidació (g/min)
+\newcommand{\cho}{\ensuremath{\mathit{CHO}}}               % taxa d'oxidació (g/min)
 \newcommand{\fat}{\ensuremath{\mathit{FAT}}}
-\newcommand{\VO}{\ensuremath{\mathit{VO}_2}}               % ritme (L/min)
+\newcommand{\VO}{\ensuremath{\mathit{VO}_2}}               % taxa (L/min)
 \newcommand{\VCO}{\ensuremath{\mathit{VCO}_2}}
 \newcommand{\VOmax}{\ensuremath{\mathit{VO}_{2\smax}}}
 \newcommand{\RER}{\ensuremath{\mathit{RER}}}
@@ -70,8 +70,8 @@ a partir de la freqüència cardíaca\\ i de l'energia estimada per Garmin}}
 \author{Jordi Irazuzta\\
 \small\href{mailto:irazuzta@gmail.com}{\texttt{irazuzta@gmail.com}}\\[4pt]
 \small Projecte CHO/FAT Metabolic Pro --- \webprojecte\\[2pt]
-\small DOI: \href{https://doi.org/10.5281/zenodo.24568856}{10.5281/zenodo.24568856}}
-\date{Versió 1.1 --- novembre de 2026}
+\small DOI: \href{https://doi.org/10.5281/zenodo.24599719}{10.5281/zenodo.24599719}}
+\date{Versió 1.2 --- novembre de 2026}
 
 \begin{document}
 \maketitle
@@ -82,19 +82,19 @@ Internacional (CC BY 4.0)}.}}
 
 \begin{abstract}
 \noindent
-Aquest treball estima el ritme d'oxidació de carbohidrats (CHO) i de greix (FAT) durant
+Aquest treball estima la taxa d'oxidació de carbohidrats (CHO) i de greix (FAT) durant
 l'exercici. Aquesta informació pot servir, per exemple, per decidir quants carbohidrats
 ingerir. La calorimetria indirecta ho calcula amb les equacions de Jeukendrup i Wallis,
 però necessita una anàlisi de gasos per mesurar el consum d'oxigen (\VO) i el quocient
 d'intercanvi respiratori (\RER). Aquí ho estimem a partir d'un rellotge esportiu que mesura
 la freqüència cardíaca (\FC) i dona una estimació de l'energia gastada; en concret, els
 dispositius Garmin. El mètode parteix d'una condició: l'energia dels grams calculats ha de
-ser exactament l'energia que dona Garmin. El \RER\ s'estima a partir de la \FC. El \VO\
-s'obté dividint l'energia per l'energia que dona cada litre d'oxigen. Aquest valor es
+ser exactament l'energia que estima el dispositiu Garmin. El \RER\ s'estima a partir de la \FC. El \VO\
+s'obté dividint l'energia per l'energia que allibera cada litre d'oxigen. Aquest valor es
 calcula amb les mateixes equacions de Jeukendrup i Wallis i amb l'energia de cada gram de
 carbohidrat (4,1~kcal) i de greix (9,3~kcal), uns valors que es justifiquen amb la
 calorimetria clàssica. Així, la condició es compleix exactament. També s'analitzen
-l'error en funció del \RER, com es passa del ritme al total, les fonts d'error i com aplicar-lo
+l'error en funció del \RER, com es passa de la taxa al total, les fonts d'error i com aplicar-lo
 en temps real.
 \end{abstract}
 
@@ -105,12 +105,12 @@ consum d'oxigen; quocient respiratori; despesa energètica; dispositius portable
 \section{Objectiu}\label{sec:objectiu}
 % =====================================================================
 
-Volem estimar, en cada instant $t$ de l'activitat, el \textbf{ritme d'oxidació} de
+Volem estimar, en cada instant $t$ de l'activitat, la \textbf{taxa d'oxidació} de
 carbohidrats i de greix:
 \[
   \cho(t),\ \fat(t)\qquad[\mathrm{g/min}],
 \]
-i, a partir d'aquests ritmes, el \textbf{total acumulat} de tota l'activitat, des de 0
+i, a partir d'aquestes taxes, el \textbf{total acumulat} de tota l'activitat, des de 0
 fins a la durada total $T$:
 \begin{equation}
   \cho_{\tot}(T)=\int_0^T\cho(t)\,dt,\qquad
@@ -121,7 +121,7 @@ La integral és el total acumulat: tot el que s'ha oxidat des de l'inici fins a 
 secció~\ref{sec:total} explica com es calcula amb les dades de Garmin. Si es vol, aquesta informació pot servir per decidir
 quants carbohidrats ingerir durant l'esforç \citep{jeukendrup2014}.
 
-\paragraph{El plantejament.} La calorimetria indirecta calcula aquests ritmes a partir dels
+\paragraph{El plantejament.} La calorimetria indirecta calcula aquestes taxes a partir dels
 gasos respiratoris (secció~\ref{sec:jw}), però necessita un analitzador de gasos. Aquí els
 estimem amb els dispositius Garmin (rellotges i ciclocomputadors Edge), que mesuren la \FC\
 i estimen l'energia gastada. Els passos són:
@@ -140,7 +140,7 @@ informació: a més de la \FC, el perfil de l'usuari i la relació de cada perso
 consum d'oxigen \citep{firstbeat2007}.
 
 Per això aquest treball parteix d'una \textbf{condició}: l'energia dels grams calculats ha
-de ser exactament l'energia que dona Garmin. L'anomenem, amb una mica d'humor,
+de ser exactament l'energia que estima el dispositiu Garmin. L'anomenem, amb una mica d'humor,
 «principi de conservació de l'energia Garmin», per analogia amb el principi de la física:
 aquí l'energia no la fixa la natura, sinó Garmin. El mètode no torna a calcular l'energia;
 només la reparteix entre els dos combustibles. Aquesta condició és la que ho determina tot
@@ -164,7 +164,7 @@ L/min (valor absolut) o en mL$\cdot$kg$^{-1}\cdot$min$^{-1}$ (relatiu al pes, pe
 persones). $\VCO(t)$ és, de la mateixa manera, el volum de diòxid de carboni produït per
 unitat de temps. Tots dos són la base de la \emph{calorimetria indirecta}: oxidar greix o
 carbohidrats consumeix O$_2$ i produeix CO$_2$ en proporcions diferents, de manera que
-mesurant $\VO$ i $\VCO$ es pot saber quin combustible s'està cremant sense mesurar-lo
+mesurant $\VO$ i $\VCO$ es pot saber quin combustible s'està oxidant sense mesurar-lo
 directament.
 
 \subsection{Consum màxim d'oxigen (\texorpdfstring{$\mathit{VO}_{2\max}$}{VO2max})}
@@ -186,13 +186,13 @@ CO$_2$ com O$_2$ consumeix ($\RER=1$), mentre que oxidar greix en produeix menys
 Els dispositius Garmin calculen l'energia de l'activitat amb un mètode de Firstbeat, una
 empresa finlandesa especialitzada en l'anàlisi fisiològica a partir de la freqüència
 cardíaca; la seva divisió de consum (Firstbeat Analytics) forma part de Garmin des del 2020. El mètode fa servir la \FC\ i el perfil de l'usuari, i té en compte la relació de cada persona entre
-\FC\ i consum d'oxigen \citep{firstbeat2007}. Anomenem $E(t)$ el \emph{ritme} de despesa
+\FC\ i consum d'oxigen \citep{firstbeat2007}. Anomenem $E(t)$ la \emph{taxa} de despesa
 d'energia, en kcal/min, i $E_{\tot}(t)$ l'energia \emph{acumulada} des de l'inici, en kcal:
 \begin{equation}
   E_{\tot}(t)=\int_0^t E(s)\,ds .
   \label{eq:etotal}
 \end{equation}
-Garmin dona $E_{\tot}(t)$; el ritme $E(t)$ s'obté de les pujades d'aquest comptador
+Garmin dona $E_{\tot}(t)$; la taxa $E(t)$ s'obté dels increments d'aquest comptador
 (secció~\ref{sec:total}). És l'energia \emph{total}: inclou també
 la del metabolisme de repòs durant aquell temps (Garmin Connect la separa en calories en
 repòs i calories actives). És la que cal, perquè les equacions de calorimetria compten tota
@@ -213,12 +213,12 @@ La taula~\ref{tab:notacio} recull els símbols del treball.
 \toprule
 Símbol & Significat & Unitats \\
 \midrule
-$\cho(t)$, $\fat(t)$ & Ritme d'oxidació de carbohidrats i de greix (el resultat) & g/min \\
+$\cho(t)$, $\fat(t)$ & Taxa d'oxidació de carbohidrats i de greix (el resultat) & g/min \\
 $\cho_{\tot}(T)$, $\fat_{\tot}(T)$ & Total oxidat des de l'inici fins a $T$ & g \\
 $\VO(t)$, $\VCO(t)$ & Consum d'O$_2$ i producció de CO$_2$ & L/min \\
 $\RER(t)$ & Quocient d'intercanvi respiratori, $\VCO/\VO$ & --- \\
-$E_{\tot}(t)$ & Energia acumulada des de l'inici (la dona Garmin) & kcal \\
-$E(t)$ & Ritme de despesa d'energia (s'obté de $E_{\tot}$) & kcal/min \\
+$E_{\tot}(t)$ & Energia acumulada des de l'inici (l'estima Garmin) & kcal \\
+$E(t)$ & Taxa de despesa d'energia (s'obté de $E_{\tot}$) & kcal/min \\
 $g_{\CHO}(\RER)$, $g_{\FAT}(\RER)$ & Grams de substrat oxidats per cada litre d'O$_2$ & g/L \\
 $e_{\CHO}$, $e_{\FAT}$ & Energia per gram de substrat oxidat; constants: 4,1 i 9,3 & kcal/g \\
 $k(\RER)$ & Energia alliberada per cada litre d'O$_2$ & kcal/L \\
@@ -277,7 +277,7 @@ La figura~\ref{fig:esquema} resumeix el camí.
 \node[pas, right=of rer] (g) {$g_{\CHO},\ g_{\FAT}$\\ \S\ref{sec:g}};
 \node[clau, right=of g] (k) {$k(\RER)$\\ \S\ref{sec:k}};
 \node[pas, above=of k] (e) {$e_{\CHO},\ e_{\FAT}$ \ \S\ref{sec:e}};
-\node[dada, below=of fc, yshift=-4mm] (en) {$E_{\tot}(t)$ (Garmin)\\ $\to$ ritme $E(t)$};
+\node[dada, below=of fc, yshift=-4mm] (en) {$E_{\tot}(t)$ (Garmin)\\ $\to$ taxa $E(t)$};
 \node[pas, below=of k, yshift=-4mm] (v) {$\VO(t)=E(t)/k$\\ \S\ref{sec:vo2-calcul}};
 \node[res, below=of v] (m) {$\cho(t),\ \fat(t)$\\ \S\ref{sec:grams}};
 \node[res, left=12mm of m] (t) {$\cho_{\tot},\ \fat_{\tot}$\\ \S\ref{sec:total}};
@@ -292,26 +292,37 @@ La figura~\ref{fig:esquema} resumeix el camí.
 \end{tikzpicture}
 \caption{Esquema del mètode. La \FC\ dona el $\RER(t)$, i el \RER\ els grams oxidats per
 litre d'oxigen, $g_{\CHO}$ i $g_{\FAT}$. Amb l'energia per gram de cada substrat, $e_{\CHO}$ i
-$e_{\FAT}$, s'obté l'energia per litre d'oxigen, $k$, que converteix el ritme d'energia que
+$e_{\FAT}$, s'obté l'energia per litre d'oxigen, $k$, que converteix la taxa d'energia que
 s'obté de Garmin, $E(t)$, en consum d'oxigen, $\VO(t)$. Amb el consum d'oxigen i el \RER\
-s'obté el ritme d'oxidació, $\cho(t)$ i $\fat(t)$, i a partir d'aquí els totals,
+s'obté la taxa d'oxidació, $\cho(t)$ i $\fat(t)$, i a partir d'aquí els totals,
 $\cho_{\tot}$ i $\fat_{\tot}$.}
 \label{fig:esquema}
 \end{figure}
 
 % =====================================================================
-\section{Estimar \texorpdfstring{$\mathit{RER}(t)$}{RER(t)}: llindars metabòlics}\label{sec:rer}
+\section{Estimar \texorpdfstring{$\mathit{RER}(t)$}{RER(t)}: punts d'ancoratge}\label{sec:rer}
 % =====================================================================
 
-El \RER\ puja amb la intensitat, sobretot al voltant dels llindars metabòlics: el primer
-($LT_1$, llindar aeròbic) i el segon ($LT_2$, llindar de lactat o anaeròbic). S'estima a
-partir de la \FC\ tal com es descriu a \citep{chofatfc2026}, on hi ha la justificació
-completa. Aquí només se'n dona el resultat.
+El \RER\ puja amb la intensitat. Per estimar-lo a partir de la \FC, fixem quatre
+\textbf{punts d'ancoratge}, on coneixem el seu valor aproximat, i entre dos punts interpolem
+en línia recta. Els punts principals són els llindars metabòlics: el primer ($LT_1$, llindar
+aeròbic) i el segon ($LT_2$, llindar de lactat o anaeròbic). Els triem per tres raons:
+\begin{itemize}
+  \item \textbf{Són fisiològics:} marquen canvis en com el cos obté l'energia. A $LT_1$ el
+        lactat en sang comença a pujar. A $LT_2$ hi ha el màxim estat estacionari de lactat, i
+        el greix ja gairebé no hi aporta energia.
+  \item \textbf{Són personals:} cada esportista els té a una \FC\ diferent, i així el model
+        s'adapta a cada persona.
+  \item \textbf{Es poden conèixer:} amb una prova de lactat o d'esforç. Si només es coneix
+        $LT_2$, els altres punts s'estimen a partir d'aquest (secció~\ref{sec:parametres}).
+\end{itemize}
+Els altres dos punts marquen els extrems: l'inici de l'esforç ($\Ion$) i la \FC\ màxima.
+Els valors del \RER\ a cada punt surten d'estudis publicats; la justificació completa és a
+\citep{chofatfc2026}. Aquí només se'n dona el resultat.
 
 \subsection{Model d'interpolació}
-Es fixen quatre punts de \FC\ ($\Ion$, $LT_1$, $LT_2$ i $\FCmax$) i un valor de \RER\ per a
-cadascun (taula~\ref{tab:ancoratges}). Entre dos punts consecutius interpolem linealment.
-Com que tenim 4 punts de referència, obtenim una funció definida a trossos amb 5 parts:
+La taula~\ref{tab:ancoratges} dona el valor del \RER\ a cada punt de \FC\ ($\Ion$, $LT_1$,
+$LT_2$ i $\FCmax$). Com que tenim 4 punts de referència, obtenim una funció definida a trossos amb 5 parts:
 constant fins a $\Ion$, tres trams rectes entre punts, i constant a partir de $\FCmax$:
 \begin{equation}
 \RER(t)=
@@ -363,8 +374,8 @@ $LT_2$, estiguin ben posats.
 \section{Estimar \texorpdfstring{$\mathit{VO}_2(t)$}{VO2(t)} a partir de l'energia de Garmin}\label{sec:vo2}
 % =====================================================================
 
-\paragraph{Què tenim.} El ritme de despesa d'energia $E(t)$, que s'obté a partir de
-l'energia acumulada que dona Garmin, $E_{\tot}(t)$ (seccions~\ref{sec:energia}
+\paragraph{Què tenim.} La taxa de despesa d'energia $E(t)$, que s'obté a partir de
+l'energia acumulada que estima Garmin, $E_{\tot}(t)$ (seccions~\ref{sec:energia}
 i~\ref{sec:total}), i el $\RER(t)$, que s'estima amb la \FC\ (secció~\ref{sec:rer}).
 
 \paragraph{Què volem.} El consum d'oxigen $\VO(t)$, amb la condició de la
@@ -372,24 +383,24 @@ secció~\ref{sec:objectiu}: l'energia dels grams que en surtin ha de ser exactam
 
 \paragraph{Com ho fem.} Si multipliquem les kcal que allibera cada litre d'oxigen en
 l'instant $t$, $k\bigl(\RER(t)\bigr)$ (depèn de la barreja de combustibles d'aquell moment),
-pels litres d'oxigen que es consumeixen per minut en aquell instant, $\VO(t)$, obtenim el
-ritme de despesa d'energia en l'instant $t$, $E(t)$, en kcal/min:
+pels litres d'oxigen que es consumeixen per minut en aquell instant, $\VO(t)$, obtenim la
+taxa de despesa d'energia en l'instant $t$, $E(t)$, en kcal/min:
 \begin{equation}
   E(t)=k\bigl(\RER(t)\bigr)\cdot\VO(t) .
   \label{eq:energia-k}
 \end{equation}
-L'energia $E(t)$ la podem obtenir del que dona Garmin. Per tant, si estimem $k$ (l'energia per litre), només
+L'energia $E(t)$ la podem obtenir del comptador de Garmin. Per tant, si estimem $k$ (l'energia per litre), només
 cal aïllar el consum d'oxigen:
 \begin{equation}
   \VO(t)=\frac{E(t)}{k\bigl(\RER(t)\bigr)} .
   \label{eq:vo2}
 \end{equation}
-$k$ és la peça clau. Es construeix en tres passos: els grams que crema
+$k$ és la peça clau. Es construeix en tres passos: els grams que s'oxiden per
 cada litre d'oxigen (secció~\ref{sec:g}), l'energia de cada gram (secció~\ref{sec:e}) i,
 multiplicant, l'energia de cada litre (secció~\ref{sec:k}).
 
 \subsection{Grams de cada substrat per litre d'oxigen}\label{sec:g}
-\paragraph{Per què.} Ens interessa saber quants grams de cada substrat es cremen per
+\paragraph{Per què.} Ens interessa saber quants grams de cada substrat s'oxiden per
 \emph{cada litre} d'oxigen. Així, quan sapiguem quants litres per minut es consumeixen,
 només caldrà multiplicar.
 
@@ -405,13 +416,13 @@ Dividim els dos costats per $\VO(t)$:
   \frac{\fat(t)}{\VO(t)}=1{,}695-1{,}701\cdot\RER(t) .
 \]
 A l'esquerra hi ha grams per minut dividits per litres per minut, és a dir, grams per
-litre: (g/min)\,/\,(L/min) = g/L. Són els grams que crema cada
+litre: (g/min)\,/\,(L/min) = g/L. Són els grams que s'oxiden per cada
 litre d'oxigen, i els anomenem:
 \begin{align}
   g_{\CHO}(\RER) &= 4{,}210\cdot\RER-2{,}962 \qquad[\mathrm{g/L}], \label{eq:gc}\\
   g_{\FAT}(\RER) &= 1{,}695-1{,}701\cdot\RER \qquad[\mathrm{g/L}]. \label{eq:gf}
 \end{align}
-Només depenen del \RER. Per exemple, amb $\RER=0{,}86$ cada litre d'oxigen crema 0,66~g
+Només depenen del \RER. Per exemple, amb $\RER=0{,}86$ per cada litre d'oxigen s'oxiden 0,66~g
 de carbohidrats i 0,23~g de greix. Als extrems es posen a zero, com a la
 secció~\ref{sec:jw-rer}.
 
@@ -456,8 +467,8 @@ Triacilglicerols oxidats \citep{livesey1988} & --- & $\approx9{,}4$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{Per què han de ser aquests.} Per a cada substrat hi ha tres nombres lligats:
-els grams que crema cada litre d'oxigen, $g$; l'energia de cada gram, $e$; i l'energia que
+\paragraph{Per què han de ser aquests.} Per a cada substrat hi ha tres nombres relacionats:
+els grams que s'oxiden per cada litre d'oxigen, $g$; l'energia de cada gram, $e$; i l'energia que
 allibera cada litre d'oxigen, que és el seu producte:
 \[
   \text{energia per litre d'oxigen}=e\cdot g .
@@ -465,7 +476,7 @@ allibera cada litre d'oxigen, que és el seu producte:
 Els grams per litre els donen les equacions de Jeukendrup i Wallis
 (secció~\ref{sec:g}), i l'energia per litre, les taules de calorimetria clàssica. Totes
 dues fonts surten de la mateixa química: l'oxigen que gasta i el CO$_2$ que produeix cada
-gram en cremar-se. Per tant, l'energia per gram no es pot triar lliurement: és la que fa
+gram en oxidar-se. Per tant, l'energia per gram no es pot triar lliurement: és la que fa
 quadrar les dues fonts. El requadre~(a) de la secció~\ref{sec:k} en fa el càlcul, i
 l'annex~\ref{annex:quimica} explica d'on surten tots aquests nombres.
 
@@ -478,7 +489,7 @@ requadre verd:
         \citet{weir1949} amb menys d'un 1,5\,\% de diferència.
 \end{enumerate}
 A més, a la secció~\ref{sec:grams} es comprova que es compleix la condició de partida:
-l'energia dels grams calculats és exactament l'energia que dona Garmin.
+l'energia dels grams calculats és exactament l'energia que estima Garmin.
 
 \subsection{Energia per litre d'oxigen, \texorpdfstring{$k(\mathit{RER})$}{k(RER)}}\label{sec:k}
 És la peça clau del mètode. El raonament és directe:
@@ -493,7 +504,7 @@ l'energia dels grams calculats és exactament l'energia que dona Garmin.
   \label{eq:k}
 \end{equation}
 
-\paragraph{Una fórmula més simple.} Entre $\RER\approx0{,}704$ i $0{,}9965$, on es cremen
+\paragraph{Una fórmula més simple.} Entre $\RER\approx0{,}704$ i $0{,}9965$, on s'oxiden
 tots dos substrats, es poden substituir~\eqref{eq:gc}, \eqref{eq:gf} i~\eqref{eq:e}
 a~\eqref{eq:k} i agrupar termes:
 \begin{align}
@@ -509,12 +520,12 @@ cada instant.
 
 \begin{requadre}{Justificació de $e_{\CHO}$ i $e_{\FAT}$ --- (a) Calorimetria clàssica}
 \textbf{Què es comprova:} que $e_{\CHO}$ i $e_{\FAT}$ donen la mateixa energia per litre
-d'oxigen que la calorimetria clàssica quan només es crema un substrat.
+d'oxigen que la calorimetria clàssica quan només s'oxida un substrat.
 
 \smallskip
 Segons la taula de \citet{peronnet1991}, un litre d'O$_2$ allibera 5,047~kcal quan només
-es crema carbohidrat i 4,686~kcal quan només es crema greix. En aquests extrems, cada litre
-crema $g_{\CHO}(1{,}00)=1{,}248$~g de carbohidrat o $g_{\FAT}(0{,}70)=0{,}504$~g de greix.
+s'oxida carbohidrat i 4,686~kcal quan només s'oxida greix. En aquests extrems, per cada litre
+s'oxiden $g_{\CHO}(1{,}00)=1{,}248$~g de carbohidrat o $g_{\FAT}(0{,}70)=0{,}504$~g de greix.
 Dividint l'energia pels grams:
 \[
   \frac{5{,}047}{1{,}248}\approx4{,}05~\kcal/\mathrm{g},\qquad
@@ -607,7 +618,7 @@ Per exemple, si es gasten 12~kcal/min i cada litre n'allibera 4,94, es consumeix
 $12/4{,}94=2{,}43$~L/min d'oxigen. Aquest valor es pot comparar amb el $\VOmax$ per
 detectar valors impossibles.
 
-\subsection{Ritme d'oxidació de cada substrat}\label{sec:grams}
+\subsection{Taxa d'oxidació de cada substrat}\label{sec:grams}
 Tornem a les equacions de Jeukendrup i Wallis amb el
 \RER~\eqref{eq:jw-cho-rer}--\eqref{eq:jw-fat-rer}:
 \[
@@ -631,10 +642,10 @@ d'energia ve de Garmin, i el \RER\ determina com es reparteix.
 \begin{requadre}{«Principi de conservació de l'energia Garmin»}
 \textbf{Què es comprova:} que es compleix la condició amb què s'ha construït el mètode
 (secció~\ref{sec:objectiu}): l'energia dels grams calculats és exactament l'energia que ha
-donat Garmin.
+estimat Garmin.
 
 \smallskip
-Multiplicant cada ritme per la seva energia per gram i sumant:
+Multiplicant cada taxa per la seva energia per gram i sumant:
 \begin{equation}
 \begin{aligned}
   e_{\CHO}\cdot\cho(t)+e_{\FAT}\cdot\fat(t)
@@ -756,11 +767,11 @@ diferència és d'uns 24~g/h de carbohidrats.
 \section{Càlcul de \texorpdfstring{$\mathit{CHO}_{\mathrm{total}}$ i $\mathit{FAT}_{\mathrm{total}}$}{CHO total i FAT total}}\label{sec:total}
 % =====================================================================
 
-L'objectiu~\eqref{eq:totals} demana el total acumulat, és a dir, la integral dels ritmes al
-llarg de l'activitat. Aquesta secció explica com es calcula amb les dades que dona Garmin.
+L'objectiu~\eqref{eq:totals} demana el total acumulat, és a dir, la integral de les taxes al
+llarg de l'activitat. Aquesta secció explica com es calcula amb les dades de Garmin.
 
 \subsection{Garmin dona l'energia acumulada}
-Garmin no dona el ritme $E(t)$, sinó l'energia acumulada $E_{\tot}(t)$~\eqref{eq:etotal},
+Garmin no dona la taxa $E(t)$, sinó l'energia acumulada $E_{\tot}(t)$~\eqref{eq:etotal},
 com un nombre enter de quilocalories que puja d'una en una \citep{garminciq}. En activitats
 reals amb un rellotge Garmin s'ha comprovat que:
 \begin{itemize}
@@ -772,7 +783,7 @@ reals amb un rellotge Garmin s'ha comprovat que:
 \end{itemize}
 Es pot llegir, juntament amb la \FC, aproximadament un cop per segon.
 
-\subsection{Intervals entre pujades}
+\subsection{Intervals entre increments}
 Cada vegada que el comptador puja, tanca un interval $j$, entre els instants $t_{j-1}$ i
 $t_j$, amb una energia
 \begin{equation}
@@ -782,7 +793,7 @@ $t_j$, amb una energia
 És la integral de l'energia en aquell interval, i no l'hem de calcular: la dona el comptador
 de Garmin. Normalment val 1~kcal.
 
-\paragraph{Els grams de cada interval.} Són la integral del ritme~\eqref{eq:cho-final} en
+\paragraph{Els grams de cada interval.} Són la integral de la taxa~\eqref{eq:cho-final} en
 aquell interval:
 \[
   \Delta\cho_j=\int_{t_{j-1}}^{t_j}\cho(t)\,dt
@@ -825,9 +836,9 @@ tan curts, gairebé no canvia el resultat.
 \node[font=\scriptsize, blue!70!black, anchor=south] at (axis cs:10.5,102.55) {interval $j+1$};
 \end{axis}
 \end{tikzpicture}
-\caption{Comptador d'energia acumulada de Garmin. Cada pujada d'1~kcal tanca un interval,
+\caption{Comptador d'energia acumulada de Garmin. Cada increment d'1~kcal tanca un interval,
 l'energia del qual es reparteix amb~\eqref{eq:interval} i el \RER\ mitjà de l'interval. La
-primera lectura cau en un punt qualsevol entre dues pujades, de manera que el primer
+primera lectura cau en un punt qualsevol entre dos increments, de manera que el primer
 interval és parcial.}
 \label{fig:comptador}
 \end{figure}
@@ -847,7 +858,7 @@ interval,
 \end{equation}
 l'energia repartida és exactament la que ha comptat Garmin des de la primera lectura $t_0$,
 sense cap error de suma. Si durant una estona no es llegeix el comptador, no es perd
-energia: la pujada següent ja la inclou. L'energia que el comptador ja portava a la primera
+energia: l'increment següent ja la inclou. L'energia que el comptador ja portava a la primera
 lectura no es reparteix. Amb el cronòmetre aturat no s'acumula res.
 
 % =====================================================================
@@ -855,7 +866,7 @@ lectura no es reparteix. Amb el cronòmetre aturat no s'acumula res.
 % =====================================================================
 
 Un esportista amb $LT_2=166$~ppm i $\FCmax=180$~ppm corre a 150~ppm, i a partir del
-comptador de Garmin el ritme de despesa és $E=12$~kcal/min.
+comptador de Garmin la taxa de despesa és $E=12$~kcal/min.
 \begin{enumerate}
   \item \textbf{\RER}~\eqref{eq:rer}: $LT_1=0{,}89\cdot166=147{,}7$~ppm, de manera que
         \[
@@ -868,7 +879,7 @@ comptador de Garmin el ritme de despesa és $E=12$~kcal/min.
   \item \textbf{Energia per litre}~\eqref{eq:k}:
         $k=4{,}1\cdot0{,}906+9{,}3\cdot0{,}132=4{,}944$~kcal/L.
   \item \textbf{Consum d'oxigen}~\eqref{eq:vo2}: $\VO=12/4{,}944=2{,}43$~L/min.
-  \item \textbf{Ritme d'oxidació}: $\cho=2{,}43\cdot0{,}906=2{,}20$~g/min
+  \item \textbf{Taxa d'oxidació}: $\cho=2{,}43\cdot0{,}906=2{,}20$~g/min
         i $\fat=2{,}43\cdot0{,}132=0{,}32$~g/min, és a dir, 132~g/h de carbohidrats i
         19~g/h de greix.
 \end{enumerate}
@@ -921,16 +932,16 @@ millora sense canviar res.
 \paragraph{Què volem.} Una estimació en temps real de quants grams de carbohidrats per hora
 s'estan oxidant, que doni més pes als últims minuts.
 
-\paragraph{El problema.} Els grams arriben a salts. A cada pujada d'1~kcal (cada 5~s,
-més o menys) entren de cop els grams de l'interval~\eqref{eq:interval}, i entre pujades no
-n'entra cap. El ritme de cada segon és zero o un pic, i no serveix com a estimació.
+\paragraph{El problema.} Els grams arriben a salts. A cada increment d'1~kcal (cada 5~s,
+més o menys) entren de cop els grams de l'interval~\eqref{eq:interval}, i entre increments no
+n'entra cap. La taxa de cada segon és zero o un pic, i no serveix com a estimació.
 
 \paragraph{Primera idea: la mitjana de tota l'activitat.} Dividir el total de grams pel
 temps. És estable, però al cap d'una hora gairebé no es mou quan canvia la intensitat. Té
 sentit com a resum al final de l'activitat.
 
-\paragraph{La solució: una mitjana que pesa més els últims minuts.} Es fa servir una
-mitjana mòbil exponencial \citep{hunter1986}. Amb paraules: a cada lectura (un cop per
+\paragraph{La solució: una mitjana que dona més pes als darrers minuts.} Es fa servir una
+mitjana mòbil exponencial \citep{hunter1986}. Dit d'una altra manera: a cada lectura (un cop per
 segon), el valor anterior perd una petita part del seu pes, $\Delta t/\tau$, i hi entren
 els grams nous dividits per $\tau$. Amb $\tau=15$~min:
 \begin{equation}
@@ -939,7 +950,7 @@ els grams nous dividits per $\tau$. Amb $\tau=15$~min:
 \end{equation}
 on $\bar r_i$ és l'estimació, en g/min (multiplicada per 60, en g/h); $\Delta t_i$ és el
 temps des de la lectura anterior, i $\Delta\cho_i$ els grams assignats en aquesta lectura
-(zero si no hi ha hagut pujada).
+(zero si no hi ha hagut cap increment).
 
 \paragraph{Què vol dir $\tau=15$~min.} L'estimació és, a grans trets, el consum dels
 \textbf{últims 15 minuts}, i el que és més recent hi pesa més. És com la ``memòria'' de la
@@ -953,7 +964,7 @@ balla més; amb més temps és més estable, però va endarrerida. 15 minuts és
 és més o menys l'escala de temps en què es decideix quan menjar.
 
 \paragraph{Inici.} El primer interval és parcial (figura~\ref{fig:comptador}), però porta
-una quilocaloria sencera, de manera que el seu ritme pot sortir diverses vegades més alt
+una quilocaloria sencera, de manera que la seva taxa pot sortir diverses vegades més alt
 que el real. Si la mitjana comencés amb aquest valor, l'error tardaria molt a desaparèixer.
 Per això, durant el primer minut es fa servir la mitjana real (grams dividits pel temps),
 on aquest error ja queda repartit entre una dotzena d'intervals, i a partir d'aquí la mitjana
@@ -964,13 +975,13 @@ mòbil comença amb aquest valor.
 % =====================================================================
 
 El punt de partida d'aquest treball és una condició: l'energia dels grams calculats ha de
-ser la que dona Garmin, que fa servir més informació que la \FC\ sola. El mètode no torna a
+ser la que estima el dispositiu Garmin, que fa servir més informació que la \FC\ sola. El mètode no torna a
 calcular l'energia; només la reparteix entre carbohidrats i greix.
 
-Les equacions de Jeukendrup i Wallis calculen el ritme d'oxidació de carbohidrats i greix
+Les equacions de Jeukendrup i Wallis calculen la taxa d'oxidació de carbohidrats i greix
 a partir del consum d'oxigen i del \RER. Sense analitzador de gasos, el \RER\ es pot
-estimar amb la \FC, i el consum d'oxigen amb l'energia que dona Garmin: n'hi ha prou de
-dividir-la per l'energia que dona cada litre d'oxigen, $k(\RER)$. Aquesta peça clau es
+estimar amb la \FC, i el consum d'oxigen amb l'energia que estima Garmin: n'hi ha prou de
+dividir-la per l'energia que allibera cada litre d'oxigen, $k(\RER)$. Aquesta peça clau es
 calcula amb les mateixes equacions i amb l'energia de cada gram de carbohidrat (4,1~kcal)
 i de greix (9,3~kcal), uns valors que encaixen amb la literatura i amb la calorimetria
 clàssica (annex~\ref{annex:quimica}). Com que $k$ varia poc, el consum d'oxigen surt gairebé només de l'energia. I com
@@ -992,7 +1003,7 @@ Aquest annex explica, pas a pas, per què les equacions de la secció~\ref{sec:j
 coeficients que tenen i per què l'energia per gram ha de ser 4,1 i 9,3~kcal/g. Tot surt de
 la química de cada substrat \citep{frayn1983,jeukendrup2005}.
 
-\paragraph{1. La química.} Quan un gram de substrat es crema del tot, gasta una quantitat
+\paragraph{1. La química.} Quan un gram de substrat s'oxida del tot, gasta una quantitat
 fixa d'oxigen i produeix una quantitat fixa de CO$_2$, que només depenen de la seva fórmula.
 Per exemple, per a la unitat de glicogen:
 \[
@@ -1019,8 +1030,8 @@ Triacilglicerol (tripalmitina, $\mathrm{C_{51}H_{98}O_6}$) & 2,01 & 1,42 & 0,70 
 \end{tabular}
 \end{table}
 
-\paragraph{2. El sistema d'equacions.} Siguin $\cho$ i $\fat$ els grams per minut que es
-cremen de cada substrat. Anomenem $a$ els litres d'oxigen que gasta cada gram de
+\paragraph{2. El sistema d'equacions.} Siguin $\cho$ i $\fat$ els grams per minut que
+s'oxiden de cada substrat. Anomenem $a$ els litres d'oxigen que gasta cada gram de
 carbohidrat (que són també els litres de CO$_2$ que produeix), i $b$ i $b'$ els litres
 d'oxigen i de CO$_2$ de cada gram de greix. L'oxigen i el CO$_2$ totals són la suma del que
 aporta cada substrat:
@@ -1039,8 +1050,8 @@ i~\eqref{eq:jw-fat}. Els coeficients concrets depenen dels valors de $a$, $b$ i 
 facin servir.
 
 \paragraph{3. Els extrems: 1,248 i 0,504~g/L.} Les equacions per litre d'oxigen,
-\eqref{eq:gc} i~\eqref{eq:gf}, donen els grams que crema cada litre. Als extrems només es
-crema un substrat, i aleshores els grams per litre són l'invers dels litres per gram:
+\eqref{eq:gc} i~\eqref{eq:gf}, donen els grams que s'oxiden per cada litre. Als extrems només
+s'oxida un substrat, i aleshores els grams per litre són l'invers dels litres per gram:
 \begin{itemize}
   \item amb $\RER=1{,}00$, només carbohidrat: $g_{\CHO}=4{,}210-2{,}962=1{,}248$~g/L, és a
         dir, $a=1/1{,}248\approx0{,}80$~L/g. Queda entre la glucosa (0,75) i el glicogen
@@ -1055,8 +1066,8 @@ greix, com els de Jeukendrup i Wallis. Les petites diferències vénen dels valo
 que fan servir les fonts originals \citep{frayn1983,jeukendrup2005}.
 
 \paragraph{4. L'energia: 4,1 i 9,3~kcal/g.} La calorimetria clàssica dona l'energia que
-allibera cada litre d'oxigen \citep{peronnet1991}: 5,047~kcal/L quan només es crema
-carbohidrat i 4,686~kcal/L quan només es crema greix. Com que l'energia per litre és
+allibera cada litre d'oxigen \citep{peronnet1991}: 5,047~kcal/L quan només s'oxida
+carbohidrat i 4,686~kcal/L quan només s'oxida greix. Com que l'energia per litre és
 l'energia per gram multiplicada pels grams per litre (secció~\ref{sec:e}):
 \[
   e_{\CHO}=\frac{5{,}047}{1{,}248}\approx4{,}05~\kcal/\mathrm{g},\qquad

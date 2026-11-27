@@ -80,7 +80,7 @@ calories. Requires `pip install fitparse matplotlib numpy`.
 The papers are archived on Zenodo:
 
 - Irazuzta, J. (2026). *Estimating carbohydrate and fat oxidation from heart rate and
-  Garmin's energy estimate* (Version 1.1) [Preprint]. Zenodo.
+  Garmin's energy estimate* (Version 1.2) [Preprint]. Zenodo.
   [doi:10.5281/zenodo.24424749](https://doi.org/10.5281/zenodo.24424749)
 - Irazuzta, J. (2026). *Estimating carbohydrate and fat oxidation from heart rate*
   (Version 0.5.0) [Preprint]. Zenodo.

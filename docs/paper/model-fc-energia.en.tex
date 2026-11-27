@@ -2,7 +2,7 @@
 %  Estimating carbohydrate and fat oxidation from heart rate and
 %  Garmin's energy estimate (paper, English version)
 %  Translated on 21/11/2026 from oxidacio-energia-dispositiu.tex (points 1-77).
-%  Version 1.1 of 26/11/2026: point 78 adds appendix A.
+%  Version 1.2 of 27/11/2026: point 80 (wording and section 4).
 %  Compile: pdflatex model-fc-energia.en.tex (two passes)
 % =====================================================================
 \documentclass[10pt,a4paper]{article}
@@ -70,8 +70,8 @@ from heart rate and Garmin's energy estimate}}
 \author{Jordi Irazuzta\\
 \small\href{mailto:irazuzta@gmail.com}{\texttt{irazuzta@gmail.com}}\\[4pt]
 \small CHO/FAT Metabolic Pro project --- \webprojecte\\[2pt]
-\small DOI: \href{https://doi.org/10.5281/zenodo.24568856}{10.5281/zenodo.24568856}}
-\date{Version 1.1 --- November 2026}
+\small DOI: \href{https://doi.org/10.5281/zenodo.24599719}{10.5281/zenodo.24599719}}
+\date{Version 1.2 --- November 2026}
 
 \begin{document}
 \maketitle
@@ -88,7 +88,7 @@ take in. Indirect calorimetry computes it with the equations of Jeukendrup and W
 it needs a gas analysis to measure oxygen uptake (\VO) and the respiratory exchange ratio
 (\RER). Here we estimate it from a sports watch that measures heart rate (\FC) and gives an
 estimate of the energy expended; specifically, Garmin devices. The method starts from one
-condition: the energy of the computed grams must be exactly the energy given by Garmin.
+condition: the energy of the computed grams must be exactly the energy estimated by the Garmin device.
 The \RER\ is estimated from \FC. The \VO\ is obtained by dividing the energy by the energy
 released per litre of oxygen. This value is computed with the same equations of Jeukendrup
 and Wallis and with the energy per gram of carbohydrate (4.1~kcal) and fat (9.3~kcal),
@@ -140,7 +140,7 @@ higher. Garmin uses more information: besides \FC, the user profile and each per
 relationship between \FC\ and oxygen uptake \citep{firstbeat2007}.
 
 That is why this work starts from a \textbf{condition}: the energy of the computed grams
-must be exactly the energy given by Garmin. Half-jokingly, we call it the ``Garmin energy
+must be exactly the energy estimated by the Garmin device. Half-jokingly, we call it the ``Garmin energy
 conservation principle'', by analogy with the law of physics: here the energy is set not
 by nature, but by Garmin. The method does not recompute the energy; it only splits it
 between the two fuels. This condition is what determines everything
@@ -164,7 +164,7 @@ L/min (absolute value) or in mL$\cdot$kg$^{-1}\cdot$min$^{-1}$ (relative to body
 compare people). In the same way, $\VCO(t)$ is the volume of carbon dioxide produced per
 unit of time. Both are the basis of \emph{indirect calorimetry}: oxidising fat or
 carbohydrate uses O$_2$ and produces CO$_2$ in different proportions, so by measuring $\VO$
-and $\VCO$ we can tell which fuel is being burned without measuring it directly.
+and $\VCO$ we can tell which fuel is being oxidised without measuring it directly.
 
 \subsection{Maximal oxygen uptake (\texorpdfstring{$\mathit{VO}_{2\max}$}{VO2max})}
 $\VOmax$ is the highest value of $\VO$ a person can reach. Here it is only used to express
@@ -216,7 +216,7 @@ $\cho(t)$, $\fat(t)$ & Carbohydrate and fat oxidation rate (the result) & g/min 
 $\cho_{\tot}(T)$, $\fat_{\tot}(T)$ & Total oxidised from the start up to $T$ & g \\
 $\VO(t)$, $\VCO(t)$ & O$_2$ uptake and CO$_2$ output & L/min \\
 $\RER(t)$ & Respiratory exchange ratio, $\VCO/\VO$ & --- \\
-$E_{\tot}(t)$ & Cumulative energy since the start (given by Garmin) & kcal \\
+$E_{\tot}(t)$ & Cumulative energy since the start (estimated by Garmin) & kcal \\
 $E(t)$ & Rate of energy expenditure (obtained from $E_{\tot}$) & kcal/min \\
 $g_{\CHO}(\RER)$, $g_{\FAT}(\RER)$ & Grams of substrate oxidised per litre of O$_2$ & g/L \\
 $e_{\CHO}$, $e_{\FAT}$ & Energy per gram of oxidised substrate; constants: 4.1 and 9.3 & kcal/g \\
@@ -299,18 +299,30 @@ from there the totals, $\cho_{\tot}$ and $\fat_{\tot}$.}
 \end{figure}
 
 % =====================================================================
-\section{Estimating \texorpdfstring{$\mathit{RER}(t)$}{RER(t)}: metabolic thresholds}\label{sec:rer}
+\section{Estimating \texorpdfstring{$\mathit{RER}(t)$}{RER(t)}: anchor points}\label{sec:rer}
 % =====================================================================
 
-The \RER\ rises with intensity, especially around the metabolic thresholds: the first
-($LT_1$, aerobic threshold) and the second ($LT_2$, lactate or anaerobic threshold). It is
-estimated from \FC\ as described in \citep{chofatfc2026}, where the full justification is
-given. Here we only give the result.
+The \RER\ rises with intensity. To estimate it from \FC, we fix four \textbf{anchor
+points}, where its approximate value is known, and between two points we interpolate along a
+straight line. The main points are the metabolic thresholds: the first ($LT_1$, aerobic
+threshold) and the second ($LT_2$, lactate or anaerobic threshold). We choose them for three
+reasons:
+\begin{itemize}
+  \item \textbf{They are physiological:} they mark changes in how the body obtains energy. At
+        $LT_1$ blood lactate starts to rise. At $LT_2$ lies the maximal lactate steady state,
+        and fat hardly contributes any energy.
+  \item \textbf{They are personal:} each athlete has them at a different \FC, so the model
+        adapts to each person.
+  \item \textbf{They can be known:} from a lactate or exercise test. If only $LT_2$ is known,
+        the other points are estimated from it (section~\ref{sec:parametres}).
+\end{itemize}
+The other two points mark the ends: the onset of exercise ($\Ion$) and maximum \FC. The
+\RER\ values at each point come from published studies; the full justification is in
+\citep{chofatfc2026}. Here we only give the result.
 
 \subsection{Interpolation model}
-Four \FC\ points are fixed ($\Ion$, $LT_1$, $LT_2$ and $\FCmax$), each with a \RER\ value
-(table~\ref{tab:ancoratges}). Between two consecutive points we interpolate linearly. Since
-there are 4 reference points, we obtain a piecewise function with 5 parts: constant up to
+Table~\ref{tab:ancoratges} gives the \RER\ value at each \FC\ point ($\Ion$, $LT_1$,
+$LT_2$ and $\FCmax$). Since there are 4 reference points, we obtain a piecewise function with 5 parts: constant up to
 $\Ion$, three straight segments between points, and constant from $\FCmax$ on:
 \begin{equation}
 \RER(t)=
@@ -363,7 +375,7 @@ that the thresholds, especially $LT_2$, are set correctly.
 % =====================================================================
 
 \paragraph{What we have.} The rate of energy expenditure $E(t)$, obtained from the
-cumulative energy given by Garmin, $E_{\tot}(t)$ (sections~\ref{sec:energia}
+cumulative energy estimated by Garmin, $E_{\tot}(t)$ (sections~\ref{sec:energia}
 and~\ref{sec:total}), and $\RER(t)$, estimated from \FC\ (section~\ref{sec:rer}).
 
 \paragraph{What we want.} The oxygen uptake $\VO(t)$, with the condition of
@@ -377,18 +389,18 @@ energy expenditure at instant $t$, $E(t)$, in kcal/min:
   E(t)=k\bigl(\RER(t)\bigr)\cdot\VO(t) .
   \label{eq:energia-k}
 \end{equation}
-We can obtain the energy $E(t)$ from what Garmin gives. So, if we estimate $k$ (the energy
+We can obtain the energy $E(t)$ from the Garmin counter. So, if we estimate $k$ (the energy
 per litre), we only need to solve for oxygen uptake:
 \begin{equation}
   \VO(t)=\frac{E(t)}{k\bigl(\RER(t)\bigr)} .
   \label{eq:vo2}
 \end{equation}
-$k$ is the key piece. It is built in three steps: the grams burned by each litre of oxygen
+$k$ is the key piece. It is built in three steps: the grams oxidised per litre of oxygen
 (section~\ref{sec:g}), the energy of each gram (section~\ref{sec:e}) and, by multiplying,
 the energy of each litre (section~\ref{sec:k}).
 
 \subsection{Grams of each substrate per litre of oxygen}\label{sec:g}
-\paragraph{Why.} We want to know how many grams of each substrate are burned for
+\paragraph{Why.} We want to know how many grams of each substrate are oxidised for
 \emph{each litre} of oxygen. Then, once we know how many litres per minute are taken up, we
 only need to multiply.
 
@@ -404,13 +416,13 @@ We divide both sides by $\VO(t)$:
   \frac{\fat(t)}{\VO(t)}=1.695-1.701\cdot\RER(t) .
 \]
 On the left there are grams per minute divided by litres per minute, that is, grams per
-litre: (g/min)\,/\,(L/min) = g/L. These are the grams burned by each litre of oxygen, and
+litre: (g/min)\,/\,(L/min) = g/L. These are the grams oxidised per litre of oxygen, and
 we call them:
 \begin{align}
   g_{\CHO}(\RER) &= 4.210\cdot\RER-2.962 \qquad[\mathrm{g/L}], \label{eq:gc}\\
   g_{\FAT}(\RER) &= 1.695-1.701\cdot\RER \qquad[\mathrm{g/L}]. \label{eq:gf}
 \end{align}
-They depend only on the \RER. For example, with $\RER=0.86$ each litre of oxygen burns
+They depend only on the \RER. For example, with $\RER=0.86$ each litre of oxygen oxidises
 0.66~g of carbohydrate and 0.23~g of fat. At the extremes they are set to zero, as in
 section~\ref{sec:jw-rer}.
 
@@ -455,8 +467,8 @@ Oxidised triacylglycerols \citep{livesey1988} & --- & $\approx9.4$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{Why they must be these.} For each substrate there are three linked numbers:
-the grams burned per litre of oxygen, $g$; the energy per gram, $e$; and the energy
+\paragraph{Why they must be these.} For each substrate there are three related numbers:
+the grams oxidised per litre of oxygen, $g$; the energy per gram, $e$; and the energy
 released per litre of oxygen, which is their product:
 \[
   \text{energy per litre of oxygen}=e\cdot g .
@@ -464,7 +476,7 @@ released per litre of oxygen, which is their product:
 The grams per litre are given by the equations of Jeukendrup and Wallis
 (section~\ref{sec:g}), and the energy per litre by the classical calorimetry tables. Both
 sources come from the same chemistry: the oxygen used and the CO$_2$ produced by each gram
-when it is burned. So the energy per gram cannot be chosen freely: it is the value that
+when it is oxidised. So the energy per gram cannot be chosen freely: it is the value that
 makes the two sources agree. Box~(a) in section~\ref{sec:k} does the calculation, and
 appendix~\ref{annex:quimica} explains where all these numbers come from.
 
@@ -476,7 +488,7 @@ supported by two checks, made in section~\ref{sec:k} and marked with a green box
         \citet{weir1949} within 1.5\,\%.
 \end{enumerate}
 In addition, section~\ref{sec:grams} checks that the starting condition holds: the energy
-of the computed grams is exactly the energy given by Garmin.
+of the computed grams is exactly the energy estimated by Garmin.
 
 \subsection{Energy per litre of oxygen, \texorpdfstring{$k(\mathit{RER})$}{k(RER)}}\label{sec:k}
 This is the key piece of the method. The reasoning is direct:
@@ -492,7 +504,7 @@ This is the key piece of the method. The reasoning is direct:
 \end{equation}
 
 \paragraph{A simpler formula.} Between $\RER\approx0.704$ and $0.9965$, where both
-substrates are burned, we can substitute \eqref{eq:gc}, \eqref{eq:gf} and~\eqref{eq:e}
+substrates are oxidised, we can substitute \eqref{eq:gc}, \eqref{eq:gf} and~\eqref{eq:e}
 into~\eqref{eq:k} and group terms:
 \begin{align}
   k(\RER) &= 4.1\cdot(4.210\cdot\RER-2.962)+9.3\cdot(1.695-1.701\cdot\RER) \notag\\
@@ -507,12 +519,12 @@ each instant.
 
 \begin{requadre}{Justification of $e_{\CHO}$ and $e_{\FAT}$ --- (a) Classical calorimetry}
 \textbf{What is checked:} that $e_{\CHO}$ and $e_{\FAT}$ give the same energy per litre of
-oxygen as classical calorimetry when only one substrate is burned.
+oxygen as classical calorimetry when only one substrate is oxidised.
 
 \smallskip
 According to the table of \citet{peronnet1991}, one litre of O$_2$ releases 5.047~kcal when
-only carbohydrate is burned and 4.686~kcal when only fat is burned. At these extremes, each
-litre burns $g_{\CHO}(1.00)=1.248$~g of carbohydrate or $g_{\FAT}(0.70)=0.504$~g of fat.
+only carbohydrate is oxidised and 4.686~kcal when only fat is oxidised. At these extremes, each
+litre oxidises $g_{\CHO}(1.00)=1.248$~g of carbohydrate or $g_{\FAT}(0.70)=0.504$~g of fat.
 Dividing the energy by the grams:
 \[
   \frac{5.047}{1.248}\approx4.05~\kcal/\mathrm{g},\qquad
@@ -626,7 +638,7 @@ energy comes from Garmin, and the \RER\ determines how it is split.
 
 \begin{requadre}{``Garmin energy conservation principle''}
 \textbf{What is checked:} that the condition on which the method is built holds
-(section~\ref{sec:objectiu}): the energy of the computed grams is exactly the energy given
+(section~\ref{sec:objectiu}): the energy of the computed grams is exactly the energy estimated
 by Garmin.
 
 \smallskip
@@ -755,7 +767,7 @@ the difference is about 24~g/h of carbohydrate.
 % =====================================================================
 
 The aim~\eqref{eq:totals} asks for the cumulative total, that is, the integral of the rates
-over the activity. This section explains how it is computed with the data Garmin gives.
+over the activity. This section explains how it is computed with the Garmin data.
 
 \subsection{Garmin gives the cumulative energy}
 Garmin does not give the rate $E(t)$, but the cumulative energy $E_{\tot}(t)$~\eqref{eq:etotal},
@@ -925,8 +937,8 @@ an estimate.
 time. It is stable, but after an hour it hardly moves when intensity changes. It makes sense
 as a summary at the end of the activity.
 
-\paragraph{The solution: a mean that weighs the last minutes more.} An exponential moving
-average is used \citep{hunter1986}. In words: at each reading (once per second), the
+\paragraph{The solution: a mean that gives more weight to the last minutes.} An exponential moving
+average is used \citep{hunter1986}. Put another way: at each reading (once per second), the
 previous value loses a small part of its weight, $\Delta t/\tau$, and the new grams divided
 by $\tau$ come in. With $\tau=15$~min:
 \begin{equation}
@@ -960,12 +972,12 @@ from this value.
 % =====================================================================
 
 The starting point of this work is a condition: the energy of the computed grams must be
-the energy given by Garmin, which uses more information than \FC\ alone. The method does
+the energy estimated by the Garmin device, which uses more information than \FC\ alone. The method does
 not recompute the energy; it only splits it between carbohydrate and fat.
 
 The equations of Jeukendrup and Wallis compute the oxidation rate of carbohydrate and fat
 from oxygen uptake and the \RER. Without a gas analyser, the \RER\ can be estimated from
-\FC, and oxygen uptake from the energy given by Garmin: it is enough to divide it by the
+\FC, and oxygen uptake from the energy estimated by Garmin: it is enough to divide it by the
 energy released per litre of oxygen, $k(\RER)$. This key piece is computed with the same
 equations and with the energy per gram of carbohydrate (4.1~kcal) and fat (9.3~kcal),
 values that agree with the literature and with classical calorimetry
@@ -989,7 +1001,7 @@ This appendix explains, step by step, why the equations of section~\ref{sec:jw} 
 coefficients they have, and why the energy per gram must be 4.1 and 9.3~kcal/g. It all
 comes from the chemistry of each substrate \citep{frayn1983,jeukendrup2005}.
 
-\paragraph{1. The chemistry.} When one gram of substrate is fully burned, it uses a fixed
+\paragraph{1. The chemistry.} When one gram of substrate is fully oxidised, it uses a fixed
 amount of oxygen and produces a fixed amount of CO$_2$, which depend only on its formula.
 For example, for the glycogen unit:
 \[
@@ -1016,7 +1028,7 @@ Triacylglycerol (tripalmitin, $\mathrm{C_{51}H_{98}O_6}$) & 2.01 & 1.42 & 0.70 \
 \end{tabular}
 \end{table}
 
-\paragraph{2. The system of equations.} Let $\cho$ and $\fat$ be the grams per minute burned
+\paragraph{2. The system of equations.} Let $\cho$ and $\fat$ be the grams per minute oxidised
 of each substrate. Let $a$ be the litres of oxygen used per gram of carbohydrate (which are
 also the litres of CO$_2$ it produces), and $b$ and $b'$ the litres of oxygen and CO$_2$
 per gram of fat. Total oxygen and CO$_2$ are the sum of what each substrate contributes:
@@ -1035,8 +1047,8 @@ and~\eqref{eq:jw-fat}. The actual coefficients depend on the values of $a$, $b$ 
 that are used.
 
 \paragraph{3. The extremes: 1.248 and 0.504~g/L.} The equations per litre of oxygen,
-\eqref{eq:gc} and~\eqref{eq:gf}, give the grams burned per litre. At the extremes only one
-substrate is burned, and then the grams per litre are the inverse of the litres per gram:
+\eqref{eq:gc} and~\eqref{eq:gf}, give the grams oxidised per litre. At the extremes only one
+substrate is oxidised, and then the grams per litre are the inverse of the litres per gram:
 \begin{itemize}
   \item with $\RER=1.00$, carbohydrate only: $g_{\CHO}=4.210-2.962=1.248$~g/L, that is,
         $a=1/1.248\approx0.80$~L/g. It lies between glucose (0.75) and glycogen (0.83),
@@ -1052,7 +1064,7 @@ by the original sources \citep{frayn1983,jeukendrup2005}.
 
 \paragraph{4. The energy: 4.1 and 9.3~kcal/g.} Classical calorimetry gives the energy
 released per litre of oxygen \citep{peronnet1991}: 5.047~kcal/L when only carbohydrate is
-burned and 4.686~kcal/L when only fat is burned. Since the energy per litre is the energy
+oxidised and 4.686~kcal/L when only fat is oxidised. Since the energy per litre is the energy
 per gram times the grams per litre (section~\ref{sec:e}):
 \[
   e_{\CHO}=\frac{5.047}{1.248}\approx4.05~\kcal/\mathrm{g},\qquad
